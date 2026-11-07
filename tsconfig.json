@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@gotham/crypto": ["./packages/crypto/src/index.ts"],
+      "@gotham/sdk": ["./packages/sdk/src/index.ts"]
     }
   },
   "include": [

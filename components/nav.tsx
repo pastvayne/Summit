@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Arrow } from "@/components/arrow";
-import { Mark } from "@/components/mark";
+import { Logo } from "@/components/logo";
 import { brand, navItems } from "@/lib/brand";
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const solid = scrolled || open || pathname !== "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -36,30 +36,29 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className={`site-header ${scrolled || open ? "is-solid" : ""}`}>
+    <header className={`site-header ${solid ? "is-solid" : ""}`}>
       <div className="site-header-bar">
-        <Link href="/" className="brand-lockup control" onClick={() => setOpen(false)} aria-label="Summit home">
-          <Mark className="brand-mark" />
-          <span>Summit</span>
+        <Link href="/" className="brand-lockup" onClick={() => setOpen(false)} aria-label="Gotham home">
+          <Logo size={18} priority className="brand-mark" />
+          <span>Gotham</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary">
           {navItems.map((item) => {
-            const current = item.href === pathname;
+            const current = item.href === "/docs" ? pathname.startsWith("/docs") : item.href === "/app" ? pathname.startsWith("/app") : false;
             return (
-              <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className="nav-link control">
+              <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className="nav-link">
                 {item.label}
               </Link>
             );
           })}
         </nav>
         <div className="header-end">
-          <a className="btn btn-line btn-small header-x" href={brand.x} target="_blank" rel="noreferrer">
-            Follow on X
-            <Arrow />
-          </a>
+          <Link className="btn btn-line btn-small header-app" href="/app">
+            Open preview
+          </Link>
           <button
             type="button"
-            className="menu-button control"
+            className="menu-button"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
@@ -73,12 +72,7 @@ export function Nav() {
         <ol>
           {navItems.map((item, index) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className="control"
-                aria-current={item.href === pathname ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
+              <Link href={item.href} onClick={() => setOpen(false)}>
                 <span className="menu-index">{String(index + 1).padStart(2, "0")}</span>
                 {item.label}
               </Link>
@@ -86,11 +80,10 @@ export function Nav() {
           ))}
         </ol>
         <div className="menu-foot">
-          <a className="btn btn-solid" href={brand.x} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-            Follow Summit on X
-            <Arrow />
-          </a>
-          <p>Independent project in the Ascend ecosystem. Contract pending.</p>
+          <Link className="btn btn-solid" href="/app" onClick={() => setOpen(false)}>
+            Preview the App
+          </Link>
+          <p>{brand.narrative}</p>
         </div>
       </nav>
     </header>
@@ -99,13 +92,8 @@ export function Nav() {
 
 function MenuGlyph({ open }: { open: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path
-        d={open ? "M5 5 L19 19 M19 5 L5 19" : "M3 8 H21 M3 16 H21"}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      />
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d={open ? "M6 6 L18 18 M18 6 L6 18" : "M4 8 H20 M4 16 H20"} fill="none" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }

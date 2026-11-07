@@ -1,122 +1,96 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Sora } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
+import { Instrument_Serif, Outfit } from "next/font/google";
 import { brand } from "@/lib/brand";
 import "./globals.css";
 
-const sora = Sora({
+const outfit = Outfit({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-sora",
+  variable: "--font-outfit",
   weight: ["300", "400", "500", "600"],
 });
 
-const fraunces = Fraunces({
+const display = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-display-file",
 });
 
-const plexMono = IBM_Plex_Mono({
+const displayItalic = Instrument_Serif({
   subsets: ["latin"],
-  display: "swap",
-  variable: "--font-plex-mono",
-  weight: ["400", "500"],
-});
-
-const frauncesItalic = Fraunces({
-  subsets: ["latin"],
-  display: "swap",
+  weight: "400",
   style: "italic",
-  variable: "--font-fraunces-italic",
-  axes: ["SOFT", "WONK", "opsz"],
+  display: "swap",
+  variable: "--font-display-italic",
 });
 
 const description =
-  "Designed to turn trading fees into SUMMIT buybacks and KNTQ distributions for eligible holders.";
+  "Financial privacy for Elysium. Gotham is building a way to shield assets and transfer value with greater confidentiality.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   title: {
-    default: "SUMMIT — Beyond the Horizon.",
-    template: "%s · SUMMIT",
+    default: "Gotham — Privacy is power.",
+    template: "%s · Gotham",
   },
   description,
-  applicationName: "SUMMIT",
-  keywords: ["Summit", "Ascend", "horizon"],
+  applicationName: "Gotham",
+  keywords: ["Gotham", "Elysium", "privacy", "shielded pool", "zero knowledge"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: brand.url,
-    title: "SUMMIT — Beyond the Horizon.",
+    title: "Gotham — Your finances are your business.",
     description,
-    siteName: "SUMMIT",
+    siteName: "Gotham",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SUMMIT — Beyond the Horizon.",
+    title: "Gotham — Your finances are your business.",
     description,
   },
   appleWebApp: {
     capable: true,
-    title: "SUMMIT",
+    title: "Gotham",
     statusBarStyle: "black-translucent",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0B0C13" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0C13" },
-  ],
+  themeColor: "#081522",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  interactiveWidget: "resizes-content",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "SUMMIT",
+    name: "Gotham",
     url: brand.url,
     description,
   };
 
   return (
-    <html lang="en" className={`${sora.variable} ${fraunces.variable} ${frauncesItalic.variable} ${plexMono.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${outfit.variable} ${display.variable} ${displayItalic.variable} h-full antialiased`}>
       <head>
-        <link
-          rel="preload"
-          as="image"
-          type="image/webp"
-          imageSrcSet="/summit/peak-wide-960.webp 960w, /summit/peak-wide-1600.webp 1600w, /summit/peak-wide-2560.webp 2560w"
-          imageSizes="(min-aspect-ratio: 16/9) 100vw, 177.8vh"
-          media="(min-width: 768px)"
-          fetchPriority="high"
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=sessionStorage.getItem('gotham-open')==='1';document.documentElement.dataset.open=(!reduce&&!seen)?'play':'skip';}catch(e){document.documentElement.dataset.open='skip';}",
+          }}
         />
-        <link
-          rel="preload"
-          as="image"
-          type="image/webp"
-          imageSrcSet="/summit/peak-tall-900.webp 900w, /summit/peak-tall-1440.webp 1440w"
-          imageSizes="(max-aspect-ratio: 9/16) 56.25vh, 100vw"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
+        <link rel="preload" as="image" href="/gotham/city-wide.jpg" fetchPriority="high" />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
