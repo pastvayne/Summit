@@ -29,7 +29,7 @@ export default function RecordPage() {
           {recordFields.map((field) => (
             <div key={field.label}>
               <dt>{field.label}</dt>
-              <dd className={field.value === "Pending" || field.value.startsWith("Not") ? "is-pending" : undefined}>
+              <dd className={field.value.startsWith("Not") ? "is-pending" : undefined}>
                 {field.value}
               </dd>
             </div>

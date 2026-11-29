@@ -6,7 +6,7 @@ import { brand, status } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "What SUMMIT is, and how it relates to Ascend.",
+  description: "What SUMMIT is, and how it relates to Montra.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
             <span>About</span>Summit
           </>
         }
-        title="An independent project in the Ascend ecosystem."
+        title="An independent project in the Montra ecosystem."
         focus="64% 44%"
       />
       <div className="page-body">
@@ -29,7 +29,7 @@ export default function AboutPage() {
             eligible holders. The mountain is the public face of that idea.
           </p>
           <p>
-            Ascend is the ecosystem this project sits in. SUMMIT does not speak for Ascend, and no
+            Montra is the ecosystem this project sits in. SUMMIT does not speak for Montra, and no
             official affiliation has been verified.
           </p>
           <p>
@@ -61,7 +61,7 @@ export default function AboutPage() {
             {status.map((item) => (
               <div key={item.label}>
                 <dt>{item.label}</dt>
-                <dd className={item.value === "Pending" || item.value.startsWith("Not") ? "is-pending" : undefined}>
+                <dd className={item.value.startsWith("Not") ? "is-pending" : undefined}>
                   {item.value}
                 </dd>
               </div>

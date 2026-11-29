@@ -90,7 +90,7 @@ export function Nav() {
             Follow Summit on X
             <Arrow />
           </a>
-          <p>Independent project in the Ascend ecosystem. Contract pending.</p>
+          <p>Independent project in the Montra ecosystem.</p>
         </div>
       </nav>
     </header>

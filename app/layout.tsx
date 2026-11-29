@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: "SUMMIT",
-  keywords: ["Summit", "Ascend", "horizon"],
+  keywords: ["Summit", "Montra", "horizon"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

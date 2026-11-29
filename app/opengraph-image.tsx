@@ -43,7 +43,7 @@ export default async function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", fontSize: 20, letterSpacing: 4, color: "#A88BFF" }}>
-            ASCEND ECOSYSTEM · CONTRACT PENDING
+            MONTRA ECOSYSTEM
           </div>
           <div style={{ display: "flex", marginTop: 18, fontSize: 132, fontWeight: 700, lineHeight: 0.9, letterSpacing: -6 }}>
             SUMMIT
