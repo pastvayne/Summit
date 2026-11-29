@@ -169,7 +169,7 @@ export function Ledger() {
       </div>
       <p className="ledger-empty">
         <span className="empty-mark" aria-hidden="true" />
-        No entries yet. The contract is pending, and figures will not be estimated.
+        No entries yet. Figures will not be estimated.
       </p>
     </div>
   );
@@ -234,7 +234,7 @@ export function Community() {
           Beyond the Horizon.
         </h2>
         <p className="horizon-lead">
-          SUMMIT is an independent project in the Ascend ecosystem. No official affiliation has been
+          SUMMIT is an independent project in the Montra ecosystem. No official affiliation has been
           verified.
         </p>
         <div className="hero-actions">
@@ -243,7 +243,7 @@ export function Community() {
             <Arrow />
           </a>
           <a className="btn btn-line" href={brand.ascend} target="_blank" rel="noreferrer">
-            Ascend on X
+            Montra on X
             <Arrow />
           </a>
         </div>

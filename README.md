@@ -1,6 +1,6 @@
 # SUMMIT
 
-Beyond the Horizon. A cinematic site in the visual weather of Ascend.
+Beyond the Horizon. A cinematic site in the visual weather of Montra.
 
 The mountain is a real photograph: "Snowy mountains under a starry night sky" by
 [Marek Piwnicki](https://unsplash.com/photos/SumjjLhysZM), used under the

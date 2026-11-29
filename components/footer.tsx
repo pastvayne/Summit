@@ -35,7 +35,7 @@ export function Footer() {
             </li>
             <li>
               <a href={brand.ascend} target="_blank" rel="noreferrer">
-                Ascend {brand.ascendHandle}
+                Montra {brand.ascendHandle}
                 <Arrow />
               </a>
             </li>
@@ -44,7 +44,7 @@ export function Footer() {
         <div className="footer-col footer-notice">
           <p className="footer-head">Notice</p>
           <p>
-            SUMMIT is independent. Ascend is the ecosystem it belongs to, not a partnership this site can
+            SUMMIT is independent. Montra is the ecosystem it belongs to, not a partnership this site can
             claim. No official affiliation has been verified.
           </p>
           <p>Nothing on this site is financial advice, a yield, or a promise of price.</p>
@@ -52,7 +52,7 @@ export function Footer() {
       </div>
       <div className="footer-base">
         <p>© 2026 Summit</p>
-        <p>Contract pending · Record empty until activity can be checked</p>
+        <p>Record empty until activity can be checked</p>
         <p>
           Photo:{" "}
           <a href="https://unsplash.com/photos/SumjjLhysZM" target="_blank" rel="noreferrer">

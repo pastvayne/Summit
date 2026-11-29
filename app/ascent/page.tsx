@@ -37,7 +37,7 @@ export default function AscentPage() {
             beyond that role, has not been published here. Eligibility and the schedule are pending.
             Distributions depend on fees that were actually collected.
           </p>
-          <p className="callout">None of this is operating yet. The contract is pending.</p>
+          <p className="callout">None of this is operating yet.</p>
         </div>
       </div>
       <AscentEngine />

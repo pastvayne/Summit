@@ -56,8 +56,6 @@ export function LivingSummit() {
           <div className="hero-copy">
             <p className="hero-kicker rise" style={{ animationDelay: "80ms" }}>
               <span>{brand.universe} ecosystem</span>
-              <span aria-hidden="true">/</span>
-              <span>Contract pending</span>
             </p>
             <h1 id="hero-title" className="summit-title rise" style={{ animationDelay: "160ms" }}>
               {brand.name}

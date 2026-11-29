@@ -2,12 +2,12 @@ export const brand = {
   name: "SUMMIT",
   tagline: "Beyond the Horizon.",
   line: "Designed to turn trading fees into SUMMIT buybacks and KNTQ distributions for eligible holders.",
-  universe: "Ascend",
+  universe: "Montra",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://summitascend.site",
-  ascend: "https://x.com/AscendLaunch",
+  ascend: "https://x.com/MontraLaunch",
   x: "https://x.com/SummitElysium",
   xHandle: "@SummitElysium",
-  ascendHandle: "@AscendLaunch",
+  ascendHandle: "@MontraLaunch",
 } as const;
 
 export const navItems = [
@@ -19,7 +19,6 @@ export const navItems = [
 
 /** What is and is not published yet. One source for the hero strip, KNTQ sheet and pages. */
 export const status = [
-  { label: "Contract", value: "Pending" },
   { label: "Fee split", value: "Not published" },
   { label: "Eligibility", value: "Not published" },
   { label: "Record", value: "No entries yet" },
@@ -35,9 +34,8 @@ export const camps = [
 ] as const;
 
 export const recordFields = [
-  { label: "Ecosystem", value: "Ascend" },
+  { label: "Ecosystem", value: "Montra" },
   { label: "Token", value: "SUMMIT" },
-  { label: "Contract", value: "Pending" },
   { label: "Buybacks", value: "Not yet recorded" },
   { label: "KNTQ purchases", value: "Not yet recorded" },
   { label: "KNTQ distributions", value: "Not yet recorded" },

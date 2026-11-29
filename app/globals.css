@@ -649,14 +649,6 @@ button,
   color: var(--violet);
 }
 
-.hero-kicker span:last-child {
-  color: var(--peach);
-}
-
-.hero-kicker span[aria-hidden] {
-  color: var(--haze);
-}
-
 .summit-title {
   margin-top: var(--s-3);
   margin-left: -0.04em;
@@ -882,7 +874,7 @@ button,
   }
 
   .strip-status {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 0;
   }
 
